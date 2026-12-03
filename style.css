@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f3ef;
+  color: #202b28;
+  font: 15px system-ui;
+}
+header {
+  background: #183c34;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 20px;
+}
+section {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 14px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  background: #183c34;
+  color: white;
+  cursor: pointer;
+}
+button.secondary {
+  background: white;
+  color: #183c34;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+.map {
+  position: relative;
+  aspect-ratio: 1.55;
+  background: #faf9f5;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+.table {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px solid #47816b;
+  border-radius: 7px;
+  background: #dceee2;
+  font-size: clamp(9px, 1.3vw, 15px);
+  cursor: pointer;
+  padding: 2px;
+}
+.busy {
+  background: #f5c5c2;
+  border-color: #b44;
+}
+.soon {
+  background: #ffe5a7;
+  border-color: #b98a27;
+}
+.fixture {
+  position: absolute;
+  border: 1px dashed #aaa;
+  background: #eee;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 11px;
+}
+.bar {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  left: 12%;
+  right: 10%;
+  bottom: 3%;
+  height: 9%;
+}
+.bar .table {
+  position: static;
+  flex: 1;
+}
+.muted {
+  color: #65736e;
+  font-size: 13px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+td,
+th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+#login {
+  max-width: 420px;
+  margin: 12vh auto;
+}
+#login input {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.stats b {
+  font-size: 25px;
+  display: block;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 10px;
+  }
+}
+[hidden] {
+  display: none !important;
+}

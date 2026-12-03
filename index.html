@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant | Reservations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <section id="login">
+        <h1>Restaurant desk</h1>
+        <p>Local staff access</p>
+
+        <form id="loginForm">
+            <label>
+                Staff name
+                <input id="staff" required>
+            </label>
+            <label>
+                Local PIN
+                <input id="pin" type="password" required>
+            </label>
+            <button type="submit">Sign in</button>
+        </form>
+
+        <p class="muted">
+            Demo PIN: 1234. This is a local screen lock, not secure authentication.
+        </p>
+    </section>
+
+    <!-- Main Application -->
+    <div id="app" hidden>
+        <header>
+            <strong>RESTAURANT / RESERVATIONS</strong>
+            <span id="who"></span>
+            <button class="secondary" onclick="sessionStorage.removeItem('staff'); location.reload()">
+                Sign out
+            </button>
+        </header>
+
+        <main>
+            <!-- Date and Availability Controls -->
+            <section>
+                <div class="fields">
+                    <label>
+                        Service date
+                        <input type="date" id="day">
+                    </label>
+                    <label>
+                        View availability at
+                        <input type="time" id="view">
+                    </label>
+                    <button onclick="day.value = today(); view.value = clock(); render()">Now</button>
+                    <button class="secondary" onclick="exportCSV()">Export day CSV</button>
+                    <button class="secondary" onclick="backup()">Backup all records</button>
+                    <label>
+                        Restore backup
+                        <input type="file" id="restore" accept=".json">
+                    </label>
+                </div>
+                <div class="stats" id="stats"></div>
+            </section>
+
+            <div class="layout">
+                <!-- Restaurant Floor Plan -->
+                <section>
+                    <h2>Floor plan</h2>
+                    <p class="muted">
+                        Green: available for 100 min · Amber: shorter availability ·
+                        Red: occupied. Click a table for details.
+                    </p>
+                    <div class="map" id="map"></div>
+                    <p id="detail" class="muted"></p>
+                </section>
+
+                <!-- Reservation Form -->
+                <section>
+                    <h2 id="formTitle">New reservation</h2>
+                    <form id="booking">
+                        <div class="fields">
+                            <label>
+                                Customer name
+                                <input id="customer" required>
+                            </label>
+                            <label>
+                                Phone / contact
+                                <input id="phone">
+                            </label>
+                            <label>
+                                Guests
+                                <input id="guests" type="number" min="1" max="23" value="2" required>
+                            </label>
+                            <label>
+                                Arrival
+                                <input id="arrival" type="time" required>
+                            </label>
+                            <label>
+                                Duration (minutes)
+                                <input id="duration" type="number" min="10" max="720" value="100" required>
+                            </label>
+                            <label>
+                                Type
+                                <select id="kind">
+                                    <option>Reservation</option>
+                                    <option>Walk-in</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label>
+                            Notes
+                            <textarea id="notes"></textarea>
+                        </label>
+
+                        <p>
+                            <button type="button" class="secondary" onclick="
+                                kind.value = 'Walk-in';
+                                day.value = today();
+                                arrival.value = clock();
+                                view.value = clock();
+                                recommend();
+                                render();
+                            ">Walk-in now</button>
+                        </p>
+
+                        <label>
+                            Suggested seating
+                            <select id="choice" required></select>
+                        </label>
+
+                        <p id="hint" class="muted"></p>
+                        <button id="save" type="submit">Save booking</button>
+                        <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Daily Bookings -->
+            <section>
+                <h2>Daily bookings</h2>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Customer</th>
+                                <th>Guests</th>
+                                <th>Tables</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
